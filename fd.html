@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fraud Detection Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">FD</div>
+      <div class="titlegroup">
+        <h1>Fraud Detection</h1>
+        <p>Evaluate transaction risk and monitor alerts</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="simulateSeed" class="btn btn-secondary">Simulate 5 Transactions</button>
+      <button id="clearAll" class="btn btn-ghost">Clear All</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card risk-overview">
+      <h2>Risk Overview</h2>
+      <div class="overview-grid">
+        <div class="gauge-wrap">
+          <div id="riskGauge" class="gauge">
+            <div id="gaugeValue" class="gauge-value">0</div>
+          </div>
+          <div class="gauge-labels">
+            <span id="riskLevel" class="pill low">LOW</span>
+            <span id="riskDecision" class="pill decision">APPROVE</span>
+          </div>
+        </div>
+        <div class="top-factors">
+          <h3>Top Factors</h3>
+          <ul id="factorList" class="factors"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Transaction Input</h2>
+      <form id="txForm" class="form-grid">
+        <div class="field">
+          <label for="amount">Amount (USD)</label>
+          <input id="amount" name="amount" type="number" min="0" step="0.01" required />
+        </div>
+        <div class="field">
+          <label for="merchant">Merchant</label>
+          <input id="merchant" name="merchant" type="text" placeholder="e.g., Acme Store" required />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option>Retail</option>
+            <option>Electronics</option>
+            <option>Gambling</option>
+            <option>Crypto</option>
+            <option>Travel</option>
+            <option>Food</option>
+            <option>Utilities</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="US">US</option>
+            <option value="GB">UK</option>
+            <option value="CA">Canada</option>
+            <option value="DE">Germany</option>
+            <option value="NG">Nigeria</option>
+            <option value="RU">Russia</option>
+            <option value="CN">China</option>
+            <option value="IN">India</option>
+            <option value="BR">Brazil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="method">Payment Method</label>
+          <select id="method" name="method">
+            <option>Card</option>
+            <option>Wire</option>
+            <option>Crypto</option>
+            <option>Wallet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="device">Device Type</label>
+          <select id="device" name="device">
+            <option>Web</option>
+            <option>iOS</option>
+            <option>Android</option>
+            <option>Unknown</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ip">IP Address</label>
+          <input id="ip" name="ip" placeholder="e.g., 45.83.12.4" />
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="datetime-local" />
+        </div>
+        <div class="field checkbox">
+          <input id="newDevice" type="checkbox" />
+          <label for="newDevice">New Device</label>
+        </div>
+        <div class="field checkbox">
+          <input id="firstTxn" type="checkbox" />
+          <label for="firstTxn">First Transaction</label>
+        </div>
+        <div class="field checkbox">
+          <input id="addrMismatch" type="checkbox" />
+          <label for="addrMismatch">Address Mismatch</label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn">Evaluate Risk</button>
+          <button id="resetForm" type="button" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Alerts</h2>
+        <div class="filters">
+          <label class="inline">
+            Min Risk
+            <input id="minRisk" type="range" min="0" max="100" value="0" />
+            <span id="minRiskValue">0</span>
+          </label>
+          <select id="decisionFilter">
+            <option value="">All</option>
+            <option value="APPROVE">Approve</option>
+            <option value="REVIEW">Review</option>
+            <option value="DECLINE">Decline</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Merchant</th>
+              <th>Amount</th>
+              <th>Country</th>
+              <th>Method</th>
+              <th>Risk</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="alertsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+

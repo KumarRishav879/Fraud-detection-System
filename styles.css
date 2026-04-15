@@ -1,0 +1,358 @@
+/* ================================
+   Global Reset & Base Styles
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0f1a;
+  color: #e7eaf0;
+}
+
+/* ================================
+   Header
+================================ */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #1b2030;
+  background: linear-gradient(180deg, #0e1322 0, #0a0e19 100%);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+}
+
+.titlegroup h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.titlegroup p {
+  margin: 0;
+  color: #9aa3b2;
+  font-size: 12px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ================================
+   Layout
+================================ */
+.layout {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+
+/* ================================
+   Cards
+================================ */
+.card {
+  background: #0f1424;
+  border: 1px solid #1b2030;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.card h2 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+/* ================================
+   Buttons
+================================ */
+.btn {
+  appearance: none;
+  border: 1px solid #2a3144;
+  background: #1a2033;
+  color: #e7eaf0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  border-color: #3b4661;
+  background: #1e2540;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #3730a3, #0891b2);
+  border-color: transparent;
+}
+
+.btn-secondary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: #2a3144;
+}
+
+/* ================================
+   Pills / Status Tags
+================================ */
+.pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill.low {
+  background: #11391e;
+  color: #52d17a;
+}
+
+.pill.med {
+  background: #3a3212;
+  color: #facc15;
+}
+
+.pill.high {
+  background: #3a1d1d;
+  color: #f87171;
+}
+
+.pill.crit {
+  background: #3a0e19;
+  color: #fb7185;
+}
+
+.pill.decision {
+  background: #172033;
+  color: #60a5fa;
+}
+
+/* ================================
+   Risk Overview
+================================ */
+.risk-overview .overview-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+}
+
+.gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gauge {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    #22c55e 0deg,
+    #22c55e 0deg,
+    #1a2033 0deg
+  );
+}
+
+.gauge::before {
+  content: "";
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #0b0f1a;
+  display: block;
+}
+
+.gauge-value {
+  position: absolute;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.gauge-labels {
+  display: flex;
+  gap: 8px;
+}
+
+/* ================================
+   Top Factors
+================================ */
+.top-factors h3 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #9aa3b2;
+}
+
+.factors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.factors li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #1b2030;
+  background: #0c1222;
+  border-radius: 10px;
+}
+
+/* ================================
+   Forms
+================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  color: #9aa3b2;
+  font-size: 12px;
+}
+
+.field input,
+.field select {
+  appearance: none;
+  background: #0c1222;
+  border: 1px solid #1c2133;
+  color: #e7eaf0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.field.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ================================
+   Tables
+================================ */
+.table-wrap {
+  overflow: auto;
+  border: 1px solid #1b2030;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #0f1424;
+  border-bottom: 1px solid #1b2030;
+  text-align: left;
+  font-weight: 600;
+  padding: 12px;
+  font-size: 12px;
+  color: #9aa3b2;
+}
+
+.table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #151a2b;
+  font-size: 14px;
+}
+
+/* ================================
+   Utilities
+================================ */
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9aa3b2;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+}
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .risk-overview .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    display: none;
+  }
+}
